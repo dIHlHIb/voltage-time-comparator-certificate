@@ -1,0 +1,9 @@
+.run-*/
+__pycache__/
+*.pm
+params.inc
+*.rows
+*.o
+*.olean
+*.ilean
+.DS_Store
