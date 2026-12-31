@@ -29,7 +29,7 @@ int main() {
     B n=envelope(0,683950,930000);
     B p=envelope(1,970000,1030000);
     B net=n-p;
-    cout<<setprecision(12)<<"DC reset test, mA, min n lower "<<n.lo<<" max p upper "<<p.hi
+    cout<<hexfloat<<"DC reset test, mA, min n lower "<<n.lo<<" max p upper "<<p.hi
         <<" net lower "<<net.lo<<" boxes "<<calls<<endl;
     require(net.lo>dec(.644).hi,"DC reset bound");
 }

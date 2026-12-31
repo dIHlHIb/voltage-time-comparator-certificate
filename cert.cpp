@@ -46,8 +46,8 @@ void rail(){
     LC z=n+p;
     B diagonal=B(10.5,11.5)+z.c;
     require(z.i.lo>0 && diagonal.lo>1,"rail direction");
-    cout<<"rail boxes "<<calls<<" current lower mA "<<z.i.lo
-        <<" diagonal lower fF "<<diagonal.lo<<endl;
+    cout<<"rail boxes "<<calls<<" current lower mA "<<hexfloat<<z.i.lo
+        <<" diagonal lower fF "<<diagonal.lo<<defaultfloat<<endl;
     calls=0;
 }
 LC device(int p,B drop,B g,int depth=0){
@@ -222,7 +222,7 @@ void emit(int l,int r,int cap,int cl,int ch,const Result&o){
 
 void print(int l,int r,int Y,int cl,int ch,int h,const Result&o){
     cout<<l<<" "<<r<<" "<<Y<<" C "<<cl<<" "<<ch<<" h "<<h
-        <<" deadline "<<o.dl/1e12<<" pre "<<o.pre/1e12<<" spare_uV "<<(goal-o.y)/1e6
+        <<" deadline_1e-12_ps "<<o.dl<<" pre_pV "<<o.pre<<" spare_pV "<<(goal-o.y)
         <<" steps "<<o.steps<<"+"<<o.post<<" calls "<<calls<<endl;
 }
 void bad(int d,int h){

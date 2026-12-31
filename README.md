@@ -6,7 +6,7 @@ In this **two-node voltage-to-time comparator model**, for either polarity and *
 
 Thus **227.9 mV** is the smallest 0.1 mV grid setting guaranteeing the entire interval from that setting to 300 mV. On a 1 mV grid it is 228 mV. The infimum of sufficient real settings lies in **[227.83, 227.90] mV**. The certificate leaves 0.07 mV unresolved and makes no monotonicity assumption.
 
-**AI-produced, with no human review.** This result combines an analytic argument, numerical enclosures, integer checks and conditional Lean proofs. It concerns one evaluation at the detector inputs. Silicon performance and arbiter correctness remain open.
+**AI-produced, with no human review.** Lean checks the gate and load cover, integer budgets and implications conditional on strip evidence. For the adverse record, that premise already requires the deadline and can be met by immediate saturation and padding. The interval program and paper argument justify the actual strips, timing and observations. It concerns one evaluation at the detector inputs. Silicon performance and arbiter correctness remain open.
 
 ## What is being timed
 
