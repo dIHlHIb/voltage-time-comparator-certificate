@@ -37,6 +37,12 @@ Each drain drives an ideal falling-threshold detector. During evaluation an inpu
 
 **Launch is an assumption.** Holding the evaluation inputs throughout reset cannot establish these starts in DC. Even with both reset gates driven to ground, the higher input branch draws a net current above 0.644 mA everywhere in the 0.99–1 V start interval for the guaranteed input range. The [separate reset check](reset_test.cpp) tests this limitation. A real implementation would need to establish launch conditions, for instance by sequencing the inputs and accounting for switching charge.
 
+**No receiver is supplied.** The result times ideal threshold crossings. A receiver that can use the 2 ps lead is a separate assumption.
+
+**The offset box has almost no room at 227.90 mV.** Take a 750 mV mean and let the two n-gate shifts reach −30.035 mV on A and +30.035 mV on B, 0.035 mV outside the box. The shifted n gates are then 833.915 and 666.085 mV, exactly those of the [failing case](METHOD.md#1-events-and-a-legal-failure) at 227.83 mV. With its other values unchanged the two circuits are identical, so the 2 ps separation fails there too.
+
+**This result does not connect to the SRAM results into one read chain.** The [hold certificate](https://github.com/dIHlHIb/sram-hold-charge-certificate) needs the word line off, the [column certificate](https://github.com/dIHlHIb/sram-voltage-temperature-read-window) gives voltages on unloaded lines, and neither establishes the held inputs and the drain voltages at launch assumed here, so no path from a stored bit to a latched decision is proved.
+
 The evaluation model omits input switching, clock feedthrough after launch, receiver kickback, jitter, supply and temperature variation, noise, wiring beyond the stated capacitors, regeneration, repeated cycles and yield. The 2 ps requirement is an assumed interface specification. The transistor equations are a fixed comparison law, with no claim of equivalence to a foundry process or a simulator.
 
 ## Replay offline
